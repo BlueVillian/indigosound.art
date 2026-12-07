@@ -18,7 +18,7 @@ Wix로 운영하던 `indigobluestudio.wixsite.com/indigoblue-soundstud` 를
 node tools/build.mjs
 ```
 
-포트폴리오 카드 23칸과 미리듣기 18곡은 Wix 시절에 쓰던
+포트폴리오 카드 24칸과 미리듣기 18곡은 Wix 시절에 쓰던
 `src/public/portfolioProjects.js`, `src/public/audioTracks.js`,
 `src/public/projectGridMarkup.js`, `src/public/audioGridMarkup.js` 를
 그대로 읽어서 만듭니다. 따라서 곡이나 프로젝트를 바꿀 때에는
