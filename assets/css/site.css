@@ -451,6 +451,30 @@ a { color: inherit; }
     color: #dbdbdb;
 }
 
+/* ── 언어 전환 ─────────────────────────────────────── */
+
+.ib-lang {
+    position: absolute;
+    top: 20px;
+    right: 24px;
+    z-index: 10;
+    display: flex;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+}
+.ib-lang a {
+    padding: 6px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 999px;
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.72);
+    transition: background 0.15s ease, color 0.15s ease;
+}
+.ib-lang a:hover { background: rgba(255, 255, 255, 0.14); color: #ffffff; }
+.ib-lang a[aria-current="page"] { background: #ffffff; border-color: #ffffff; color: #000000; }
+
 /* ── 좁은 화면 ──────────────────────────────────────── */
 
 @media (max-width: 900px) {

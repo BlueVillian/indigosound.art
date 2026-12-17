@@ -12,6 +12,12 @@
 
     var current = null;   // 지금 재생 중인 트랙 정보
 
+    // 페이지 언어(<html lang>)에 맞춰 버튼 이름과 오류 문구를 고릅니다.
+    var isEn = /^en/i.test(document.documentElement.lang || '');
+    var T = isEn
+        ? { play: ' – play', pause: ' – pause', fail: 'Unavailable', track: 'Track' }
+        : { play: ' 재생', pause: ' 일시정지', fail: '재생 불가', track: '트랙' };
+
     function formatTime(seconds) {
         if (!isFinite(seconds) || seconds < 0) { return '0:00'; }
         var m = Math.floor(seconds / 60);
@@ -24,7 +30,7 @@
         current.audio.pause();
         current.el.classList.remove('is-playing');
         if (current.icon) { current.icon.innerHTML = '&#9654;'; }
-        current.btn.setAttribute('aria-label', current.label + ' 재생');
+        current.btn.setAttribute('aria-label', current.label + T.play);
         current = null;
     }
 
@@ -36,7 +42,7 @@
         var timeEl = el.querySelector('.time');
         var titleEl = el.querySelector('.t-title');
         var iconEl = el.querySelector('.icon');
-        var label = titleEl ? titleEl.textContent : '트랙';
+        var label = titleEl ? titleEl.textContent : T.track;
         var audio = null;
 
         if (!src || !btn) { return; }
@@ -59,7 +65,7 @@
                 stopCurrent();
             });
             audio.addEventListener('error', function () {
-                timeEl.textContent = '재생 불가';
+                timeEl.textContent = T.fail;
             });
             return audio;
         }
@@ -71,10 +77,10 @@
             // 한 번에 한 곡만 재생되도록 나머지를 멈춥니다.
             stopCurrent();
             var a = ensureAudio();
-            a.play().catch(function () { timeEl.textContent = '재생 불가'; });
+            a.play().catch(function () { timeEl.textContent = T.fail; });
             el.classList.add('is-playing');
             if (iconEl) { iconEl.innerHTML = '&#10073;&#10073;'; }
-            btn.setAttribute('aria-label', label + ' 일시정지');
+            btn.setAttribute('aria-label', label + T.pause);
             current = { audio: a, el: el, btn: btn, icon: iconEl, label: label };
         });
 
